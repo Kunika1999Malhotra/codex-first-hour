@@ -1,0 +1,36 @@
+name: Python verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run pytest
+        run: pytest -q
+      - name: Check Git status and diffs
+        run: |
+          git status --short --branch
+          git diff --check
+          git diff --check 401ac73cf2224fd61179135714a8915a59b145d2^ 401ac73cf2224fd61179135714a8915a59b145d2
+          git diff --check 5b9a0697fc1e15b8f1dd624d3b4a42b95a6644c7^ 5b9a0697fc1e15b8f1dd624d3b4a42b95a6644c7
+          git show --stat --oneline 401ac73cf2224fd61179135714a8915a59b145d2
+          git show --stat --oneline 5b9a0697fc1e15b8f1dd624d3b4a42b95a6644c7
