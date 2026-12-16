@@ -26,7 +26,7 @@ The in-memory store resets when the server restarts. This is intentional: it kee
 ## Run it in under ten minutes
 
 ```bash
-git clone <YOUR_PUBLIC_REPOSITORY_URL>
+git clone https://github.com/Kunika1999Malhotra/codex-first-hour.git
 cd codex-first-hour
 python -m venv .venv
 ```
